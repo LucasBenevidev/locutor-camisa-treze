@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 
 $audios = Join-Path $PSScriptRoot "audios"
 $playlist = Join-Path $PSScriptRoot "playlist.m3u"
-$silencio = Join-Path $PSScriptRoot "silencio-5s.wav"
+$vinheta = Join-Path $PSScriptRoot "vinheta.mp3"
 $manifestoLocal = Join-Path $PSScriptRoot "manifest-local.json"
 New-Item -ItemType Directory -Force $audios | Out-Null
 
@@ -66,7 +66,7 @@ if ($ativos.Count -eq 0) {
 $linhas = @("#EXTM3U")
 foreach ($arquivo in $ativos) {
     $linhas += $arquivo
-    $linhas += $silencio
+    $linhas += $vinheta
 }
 [IO.File]::WriteAllLines($playlist, $linhas, [Text.Encoding]::ASCII)
 Write-Host "Playlist pronta com $($ativos.Count) anúncio(s)." -ForegroundColor Green

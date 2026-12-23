@@ -6,7 +6,7 @@
 $ErrorActionPreference = "Stop"
 
 New-Item -ItemType Directory -Force $Destino | Out-Null
-foreach ($nome in "Iniciar-Locucao.ps1", "Iniciar-Locucao.bat", "silencio-5s.wav") {
+foreach ($nome in "Iniciar-Locucao.ps1", "Iniciar-Locucao.bat", "vinheta.mp3") {
     Copy-Item (Join-Path $PSScriptRoot $nome) $Destino -Force
 }
 Write-Host "Arquivos copiados para $Destino"

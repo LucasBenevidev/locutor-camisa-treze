@@ -5,10 +5,12 @@ Instalar (uma vez só)
 2. Dê dois cliques em Instalar.bat. Ele cria o atalho "Iniciar locução" na área de trabalho
    e programa o encerramento do VLC todo dia às 20h.
 
+Atualizar o programa: dê dois cliques no Instalar.bat da versão nova e depois em "Iniciar locução".
+
 Usar no dia a dia
-1. Ligue a caixa de som Bluetooth e confirme que o notebook está conectado a ela.
+1. Ligue o amplificador e confirme que o cabo de áudio está conectado ao computador.
 2. Dê dois cliques em "Iniciar locução". O programa baixa os anúncios novos, tira os vencidos
-   e abre o VLC tocando um anúncio atrás do outro, com 5 segundos de pausa entre eles, em loop.
+   e abre o VLC tocando um anúncio atrás do outro, com uma vinheta musical entre eles, em loop.
 3. Para parar: clique no botão de parar do VLC ou feche a janela dele.
 4. Para atualizar os anúncios durante o dia: dê dois cliques em "Iniciar locução" de novo.
 

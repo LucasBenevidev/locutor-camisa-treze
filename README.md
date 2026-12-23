@@ -1,6 +1,6 @@
 # Locutor Camisa Treze
 
-Locução automática para a Loteria Camisa Treze (Brasília): texto de propaganda escrito por IA, revisado por humano, narrado pelo Amazon Polly (voz Vitória, neural) e tocado numa caixa Bluetooth na loja.
+Locução automática para a Loteria Camisa Treze (Brasília): texto de propaganda escrito por IA, revisado por humano, narrado pelo Amazon Polly (voz Vitória, neural) e tocado na loja por um amplificador ligado ao computador por cabo.
 
 Plano completo e arquitetura: [docs/plano.html](docs/plano.html).
 
@@ -17,7 +17,7 @@ Os áudios gerados localmente ficam em `saida/` (ignorada pelo git).
 
 ## Player da loja (notebook Windows)
 
-A pasta [player/](player/) tem o que roda no notebook da lotérica, sem precisar de Python: `Iniciar-Locucao.ps1` baixa os áudios do GitHub Pages, remove os vencidos, monta uma playlist com 5 segundos de silêncio entre os anúncios e abre o VLC em loop. `Instalar.bat` copia tudo para `C:\Locutor`, cria o atalho "Iniciar locução" e agenda o fechamento do VLC todo dia às 20h. Instruções para o gerente em [player/LEIA-ME.txt](player/LEIA-ME.txt).
+A pasta [player/](player/) tem o que roda no notebook da lotérica, sem precisar de Python: `Iniciar-Locucao.ps1` baixa os áudios do GitHub Pages, remove os vencidos, monta uma playlist com uma vinheta instrumental (`vinheta.mp3`, composição própria) entre os anúncios e abre o VLC em loop. `Instalar.bat` copia tudo para `C:\Locutor`, cria o atalho "Iniciar locução" e agenda o fechamento do VLC todo dia às 20h. Instruções para o gerente em [player/LEIA-ME.txt](player/LEIA-ME.txt).
 
 ## Rascunhos com IA (Fase 2)
 
