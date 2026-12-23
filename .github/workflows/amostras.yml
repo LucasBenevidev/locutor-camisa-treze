@@ -22,13 +22,6 @@ jobs:
         run: python amostras/gerar.py gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      - name: Polly
-        id: polly
-        continue-on-error: true
-        run: python amostras/gerar.py polly
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
       - name: Guardar as amostras neste branch
         run: |
           git config user.name "github-actions[bot]"

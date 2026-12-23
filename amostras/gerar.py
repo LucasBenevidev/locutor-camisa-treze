@@ -18,7 +18,7 @@ ESTILO = (
 
 
 def gemini(voz):
-    cliente = genai.Client()
+    cliente = genai.Client(http_options={"api_version": "v1beta"})
     for tentativa in range(1, 5):
         try:
             r = cliente.interactions.create(
@@ -31,10 +31,10 @@ def gemini(voz):
                 generation_config={"speech_config": [{"voice": voz}]},
             )
             break
-        except Exception:
-            if tentativa == 4:
+        except Exception as erro:
+            if tentativa == 4 or not any(c in str(erro) for c in ("429", "500", "503")):
                 raise
-            time.sleep(20 * tentativa)
+            time.sleep(10 * tentativa)
     (PASTA / f"gemini-{voz.lower()}.wav").write_bytes(base64.b64decode(r.output_audio.data))
 
 
@@ -44,6 +44,10 @@ def polly(voz, motor):
     )
     (PASTA / f"polly-{motor}-{voz.lower()}.mp3").write_bytes(r["AudioStream"].read())
 
+
+if sys.argv[1] == "gemini":
+    modelos = genai.Client(http_options={"api_version": "v1beta"}).models.list()
+    print("::notice::Modelos TTS: " + ", ".join(m.name for m in modelos if "tts" in m.name))
 
 erros = 0
 tarefas = (
