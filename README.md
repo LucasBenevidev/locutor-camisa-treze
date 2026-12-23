@@ -21,7 +21,7 @@ A coluna `Voz` da planilha aceita `Masculina` (Puck) ou `Feminina` (Laomedeia); 
 
 As pausas `<break time="700ms"/>` do texto_final viram pausa curta ou, a partir de 1 segundo, longa. O Gemini não controla a duração exata. Outras tags são ignoradas.
 
-Escreva os preços por extenso e completos ("treze reais e cinquenta centavos"). Nos testes, "13 e cinquenta" foi ouvido como "três e cinquenta" em um dos áudios.
+Escreva os preços por extenso, como se fala ("treze e cinquenta"), e ouça o áudio. Nos testes, "13 e cinquenta" foi ouvido como "três e cinquenta" em um dos áudios.
 
 Se o Gemini falhar, o anúncio cujo texto não mudou continua no ar com o áudio anterior, e o aviso segue por e-mail.
 
