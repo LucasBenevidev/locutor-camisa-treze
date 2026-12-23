@@ -327,7 +327,7 @@
   <header class="hero">
     <p class="eyebrow">Plano de projeto</p>
     <h1>Locutor Camisa Treze</h1>
-    <p class="subtitle">Sistema de locução para a casa lotérica em Brasília: texto de propaganda escrito por IA, sempre revisado por humano, narrado pela Amazon Polly e tocado numa caixa de som Bluetooth dentro da loja. Quem decide quando processar é o gerente, por um menu da própria planilha.</p>
+    <p class="subtitle">Sistema de locução para a casa lotérica em Brasília: texto de propaganda escrito por IA, sempre revisado por humano, narrado pela Amazon Polly e tocado na loja por um amplificador com duas caixas de som. Quem decide quando processar é o gerente, por um menu da própria planilha.</p>
     <div class="meta-row">
       <span><b>Loja:</b> Loteria Camisa Treze — Brasília</span>
       <span><b>Voz:</b> Vitória (neural, pt-BR)</span>
@@ -348,7 +348,7 @@
     <p class="section-intro">Nada roda sozinho. Quando o gerente clica em <strong>Locutor ▸ Gerar rascunhos e publicar agora</strong> na planilha, o GitHub Actions escreve os rascunhos e gera os áudios, e o GitHub Pages publica o resultado. A loja só baixa os arquivos prontos e toca. Como tudo vive na nuvem, a planilha pode ser atualizada de qualquer lugar.</p>
     <figure class="diagram">
       <div class="svg-wrap">
-        <svg viewBox="0 0 1030 340" role="img" aria-label="Diagrama do fluxo: dados digitados numa planilha são processados quando o gerente clica no menu Locutor. No GitHub Actions, o Gemini escreve o rascunho, um humano revisa e aprova na planilha e a Amazon Polly gera o áudio. O áudio é publicado no GitHub Pages e, por fim, baixado e tocado pelo VLC no computador da loja, em Brasília, numa caixa de som Bluetooth.">
+        <svg viewBox="0 0 1030 340" role="img" aria-label="Diagrama do fluxo: dados digitados numa planilha são processados quando o gerente clica no menu Locutor. No GitHub Actions, o Gemini escreve o rascunho, um humano revisa e aprova na planilha e a Amazon Polly gera o áudio. O áudio é publicado no GitHub Pages e, por fim, baixado e tocado pelo VLC no computador da loja, em Brasília, ligado por cabo a um amplificador com duas caixas de som.">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
@@ -394,8 +394,8 @@
 
           <!-- n6 player loja -->
           <rect x="872" y="160" width="126" height="60" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
-          <text x="935" y="181" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">PC + caixa</text>
-          <text x="935" y="196" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">Bluetooth</text>
+          <text x="935" y="181" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">PC + som</text>
+          <text x="935" y="196" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12.5" font-weight="600" fill="currentColor">via cabo</text>
           <text x="935" y="212" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="10.5" fill="currentColor" fill-opacity="0.6">VLC em loop</text>
 
           <!-- arrows -->
@@ -488,7 +488,7 @@
           <tr><td><strong>0 — Preparação</strong></td><td>Conta AWS e usuário só para o Polly, repositório no GitHub, planilha modelo no Drive, conta de serviço do Google.</td><td><span class="chip aprovado">Concluída</span></td></tr>
           <tr><td><strong>1 — Voz</strong></td><td>Comparação das vozes pt-BR da Polly, com a escolha da Vitória neural. Script que converte texto em mp3, com suporte a pausas.</td><td><span class="chip aprovado">Concluída</span></td></tr>
           <tr><td><strong>2 — Nuvem</strong></td><td>Rascunhos com Gemini, geração de áudio, publicação no GitHub Pages e avisos por e-mail. O agendamento automático foi testado e descartado: o GitHub dispara execuções agendadas de forma irregular. Fica só o menu da planilha.</td><td><span class="chip aprovado">Concluída</span></td></tr>
-          <tr><td><strong>3 — Player</strong></td><td>Script em PowerShell com VLC, testado neste PC. Falta instalar no notebook da lotérica.</td><td><span class="chip revisao">Falta instalar</span></td></tr>
+          <tr><td><strong>3 — Player</strong></td><td>Script em PowerShell com VLC, em produção na lotérica.</td><td><span class="chip publicado">Em produção</span></td></tr>
           <tr><td><strong>4 — Operação</strong></td><td>Cadastrar os primeiros anúncios reais, treinar o gerente e ajustar o texto da IA conforme as revisões.</td><td><span class="chip pendente">A fazer</span></td></tr>
         </tbody>
       </table>
@@ -506,7 +506,7 @@
           <tr><td>GitHub Actions e Pages</td><td>Repositório público, poucos MB de áudio</td><td class="num">Grátis</td></tr>
           <tr><td>Google Sheets e conta de serviço</td><td>Uma planilha, acesso por API</td><td class="num">Grátis</td></tr>
           <tr><td>Computador da loja e VLC</td><td>Já existente; VLC é gratuito</td><td class="num">Sem custo adicional</td></tr>
-          <tr><td>Caixa de som Bluetooth</td><td>1 unidade, se ainda não tiver</td><td class="num">~R$ 150–400</td></tr>
+          <tr><td>Amplificador e caixas de som</td><td>1 amplificador, 2 caixas, cabo P2–RCA e cabo paralelo</td><td class="num">Já comprados</td></tr>
         </tbody>
       </table>
     </div>
@@ -559,16 +559,16 @@
       <li data-id="repo"><input type="checkbox" id="chk-repo" checked><label for="chk-repo">Criar o repositório e o workflow no GitHub</label></li>
       <li data-id="voz"><input type="checkbox" id="chk-voz" checked><label for="chk-voz">Comparar as vozes e escolher a Vitória</label></li>
       <li data-id="menu"><input type="checkbox" id="chk-menu" checked><label for="chk-menu">Instalar o menu Locutor na planilha</label></li>
-      <li data-id="vlc"><input type="checkbox" id="chk-vlc"><label for="chk-vlc">Instalar o VLC e o player no notebook da lotérica (Instalar.bat)</label></li>
+      <li data-id="vlc"><input type="checkbox" id="chk-vlc" checked><label for="chk-vlc">Instalar o VLC e o player no notebook da lotérica (Instalar.bat)</label></li>
       <li data-id="tarefa"><input type="checkbox" id="chk-tarefa"><label for="chk-tarefa">Conferir no notebook o atalho "Iniciar locução" e a tarefa que fecha o VLC às 20h</label></li>
       <li data-id="menu-gerente"><input type="checkbox" id="chk-menu-gerente"><label for="chk-menu-gerente">Fazer o gerente usar o menu Locutor uma vez, autorizando o script no Google</label></li>
       <li data-id="anuncios"><input type="checkbox" id="chk-anuncios"><label for="chk-anuncios">Cadastrar os primeiros anúncios reais e arquivar a linha de exemplo</label></li>
-      <li data-id="caixa"><input type="checkbox" id="chk-caixa"><label for="chk-caixa">Testar a caixa de som Bluetooth na loja, com dois anúncios, para ouvir a pausa de 5 segundos</label></li>
+      <li data-id="caixa"><input type="checkbox" id="chk-caixa"><label for="chk-caixa">Instalar na loja o player com a vinheta e conferir o volume dela em relação à voz</label></li>
     </ul>
   </section>
 
   <footer>
-    Documento vivo, atualizado em 30/10/2026. Código e instruções em github.com/LucasBenevidev/locutor-camisa-treze.
+    Documento vivo, atualizado em 23/12/2026. Código e instruções em github.com/LucasBenevidev/locutor-camisa-treze.
   </footer>
 
 </div>
