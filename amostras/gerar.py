@@ -46,7 +46,8 @@ def polly(voz, motor):
 
 
 if sys.argv[1] == "gemini":
-    modelos = genai.Client(http_options={"api_version": "v1beta"}).models.list()
+    cliente = genai.Client(http_options={"api_version": "v1beta"})
+    modelos = list(cliente.models.list())
     print("::notice::Modelos TTS: " + ", ".join(m.name for m in modelos if "tts" in m.name))
 
 erros = 0
