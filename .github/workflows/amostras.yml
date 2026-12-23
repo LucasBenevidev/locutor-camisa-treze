@@ -16,10 +16,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "boto3>=1.35" "google-genai>=2.25"
-      - name: Gemini
-        id: gemini
+      - name: Conferir
+        id: conferir
         continue-on-error: true
-        run: python amostras/gerar.py gemini
+        run: python amostras/conferir.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Guardar as amostras neste branch
