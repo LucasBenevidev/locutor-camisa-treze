@@ -18,21 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Construir com a planilha real, sem publicar
-        run: python src/publicar.py construir
-        env:
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-      - name: Voz feminina
-        run: python src/gerar_audio.py --arquivo amostras/principal.txt --voz Feminina -o site/audios/principal-feminina.mp3
-      - name: Conferir
-        run: |
-          rm -f amostras/*.wav amostras/*.mp3
-          cp site/audios/*.mp3 site/manifest.json amostras/
-          python amostras/conferir.py
-      - name: Camada da chave
-        run: |
-          curl -sS -D - -o r.json -H "x-goog-api-key: $GEMINI_API_KEY" -H 'content-type: application/json' https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent -d '{"contents":[{"parts":[{"text":"oi"}]}]}' | grep -iE 'tier|quota|limit|^HTTP' || true
-          python -c "import json;d=json.load(open('r.json'));print('USO',d.get('usageMetadata'))"
+      - run: python amostras/precos.py
       - name: Guardar
         run: |
           git config user.name "github-actions[bot]"
