@@ -1,0 +1,26 @@
+{
+  "atualizado_em": "2026-12-23T16:36:33-03:00",
+  "audios": [
+    {
+      "id": "mega-virada",
+      "arquivo": "audios/mega-virada.mp3",
+      "sha": "0a6221dd8ad1",
+      "sha_texto": "43ed20a1f647",
+      "valido_ate": "2026-12-31T23:59:59-03:00"
+    },
+    {
+      "id": "principal",
+      "arquivo": "audios/principal.mp3",
+      "sha": "7737bf8d4f30",
+      "sha_texto": "93480481c5b5",
+      "valido_ate": "2027-12-31T20:00:00-03:00"
+    },
+    {
+      "id": "virada27",
+      "arquivo": "audios/virada27.mp3",
+      "sha": "0c6bc33608ad",
+      "sha_texto": "0ae02b0bbb9b",
+      "valido_ate": "2027-01-01T23:59:59-03:00"
+    }
+  ]
+}
