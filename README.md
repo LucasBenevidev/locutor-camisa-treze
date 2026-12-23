@@ -1,19 +1,27 @@
 # Locutor Camisa Treze
 
-Locução automática para a Loteria Camisa Treze (Brasília): texto de propaganda escrito por IA, revisado por humano, narrado pelo Amazon Polly (voz Vitória, neural) e tocado na loja por um amplificador ligado ao computador por cabo.
+Locução automática para a Loteria Camisa Treze (Brasília): texto de propaganda escrito por IA, revisado por humano, narrado pelo Gemini 3.8 Flash TTS (voz masculina Puck ou feminina Laomedeia) e tocado na loja por um amplificador ligado ao computador por cabo.
 
 Plano completo e arquitetura: [docs/plano.html](docs/plano.html).
 
 ## Teste rápido (Fase 1)
 
-Requer Python 3 e as credenciais AWS no perfil `locutor` (`~/.aws/credentials`).
+Requer Python 3 e a variável `GEMINI_API_KEY`.
 
 ```powershell
 py -m pip install -r requirements.txt
-py src/gerar_audio.py "Atenção! A Mega-Sena da Virada está acumulada." -o saida/teste.mp3
+py src/gerar_audio.py "Atenção! A Mega-Sena da Virada está acumulada." --voz Feminina -o saida/teste.mp3
 ```
 
 Os áudios gerados localmente ficam em `saida/` (ignorada pelo git).
+
+## Voz
+
+A coluna `Voz` da planilha aceita `Masculina` (Puck) ou `Feminina` (Laomedeia); em branco, vale a masculina. Mudar a voz de um anúncio já publicado refaz o áudio no próximo clique no menu Locutor. O estilo da locução fica em `ESTILO`, em `src/gerar_audio.py`; alterá-lo refaz todos os áudios.
+
+As pausas `<break time="700ms"/>` do texto_final viram pausa curta ou, a partir de 1 segundo, longa. O Gemini não controla a duração exata. Outras tags são ignoradas.
+
+Se o Gemini falhar, o anúncio cujo texto não mudou continua no ar com o áudio anterior, e o aviso segue por e-mail.
 
 ## Player da loja (notebook Windows)
 

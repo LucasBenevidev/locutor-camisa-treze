@@ -327,10 +327,10 @@
   <header class="hero">
     <p class="eyebrow">Plano de projeto</p>
     <h1>Locutor Camisa Treze</h1>
-    <p class="subtitle">Sistema de locução para a casa lotérica em Brasília: texto de propaganda escrito por IA, sempre revisado por humano, narrado pela Amazon Polly e tocado na loja por um amplificador com duas caixas de som. Quem decide quando processar é o gerente, por um menu da própria planilha.</p>
+    <p class="subtitle">Sistema de locução para a casa lotérica em Brasília: texto de propaganda escrito por IA, sempre revisado por humano, narrado pelo Gemini e tocado na loja por um amplificador com duas caixas de som. Quem decide quando processar é o gerente, por um menu da própria planilha.</p>
     <div class="meta-row">
       <span><b>Loja:</b> Loteria Camisa Treze — Brasília</span>
-      <span><b>Voz:</b> Vitória (neural, pt-BR)</span>
+      <span><b>Voz:</b> masculina (Puck) ou feminina (Laomedeia)</span>
       <span><b>IA do texto:</b> Gemini</span>
       <span><b>Distribuição:</b> GitHub Pages (grátis)</span>
       <span><b>Player:</b> VLC no notebook Windows</span>
@@ -348,7 +348,7 @@
     <p class="section-intro">Nada roda sozinho. Quando o gerente clica em <strong>Locutor ▸ Gerar rascunhos e publicar agora</strong> na planilha, o GitHub Actions escreve os rascunhos e gera os áudios, e o GitHub Pages publica o resultado. A loja só baixa os arquivos prontos e toca. Como tudo vive na nuvem, a planilha pode ser atualizada de qualquer lugar.</p>
     <figure class="diagram">
       <div class="svg-wrap">
-        <svg viewBox="0 0 1030 340" role="img" aria-label="Diagrama do fluxo: dados digitados numa planilha são processados quando o gerente clica no menu Locutor. No GitHub Actions, o Gemini escreve o rascunho, um humano revisa e aprova na planilha e a Amazon Polly gera o áudio. O áudio é publicado no GitHub Pages e, por fim, baixado e tocado pelo VLC no computador da loja, em Brasília, ligado por cabo a um amplificador com duas caixas de som.">
+        <svg viewBox="0 0 1030 340" role="img" aria-label="Diagrama do fluxo: dados digitados numa planilha são processados quando o gerente clica no menu Locutor. No GitHub Actions, o Gemini escreve o rascunho, um humano revisa e aprova na planilha e o Gemini gera o áudio. O áudio é publicado no GitHub Pages e, por fim, baixado e tocado pelo VLC no computador da loja, em Brasília, ligado por cabo a um amplificador com duas caixas de som.">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
@@ -382,10 +382,10 @@
           <text x="435" y="184" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="var(--accent-deep)">Revisão humana</text>
           <text x="435" y="202" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" fill="var(--accent-deep)" fill-opacity="0.85">aprova na planilha</text>
 
-          <!-- n4 Polly -->
+          <!-- n4 voz -->
           <rect x="535" y="160" width="130" height="60" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
-          <text x="600" y="185" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600" fill="currentColor">Amazon Polly</text>
-          <text x="600" y="202" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" fill="currentColor" fill-opacity="0.65">voz Vitória → .mp3</text>
+          <text x="600" y="185" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600" fill="currentColor">Gemini TTS</text>
+          <text x="600" y="202" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" fill="currentColor" fill-opacity="0.65">masc. ou fem. → .mp3</text>
 
           <!-- n5 github pages -->
           <rect x="710" y="160" width="130" height="60" rx="8" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
@@ -436,13 +436,13 @@
         <span class="num">03</span>
         <h3>Revisão humana</h3>
         <p>O revisor corrige o texto_final e muda o status para Aprovado. Dá para inserir pausas na fala com a tag break, escrita direto no texto.</p>
-        <div class="tags"><span class="tag">status na planilha</span><span class="tag">SSML</span></div>
+        <div class="tags"><span class="tag">status na planilha</span><span class="tag">pausas</span></div>
       </div>
       <div class="card">
         <span class="num">04</span>
         <h3>Locutor digital</h3>
-        <p>Converte o texto aprovado em mp3 com a voz Vitória, escolhida numa comparação entre as vozes pt-BR. Reaproveita os áudios já gerados e só refaz o que mudou.</p>
-        <div class="tags"><span class="tag">Amazon Polly</span><span class="tag">neural pt-BR</span></div>
+        <p>Converte o texto aprovado em mp3 com a voz escolhida na coluna Voz: Masculina (Puck) ou Feminina (Laomedeia). Em branco, usa a masculina. Reaproveita os áudios já gerados e só refaz o que mudou.</p>
+        <div class="tags"><span class="tag">Gemini 3.8 Flash TTS</span><span class="tag">pt-BR</span></div>
       </div>
       <div class="card">
         <span class="num">05</span>
@@ -473,7 +473,7 @@
           <span class="chip publicado">Publicado</span>
         </div>
       </li>
-      <li><p><strong>Em um novo clique no menu,</strong> as linhas Aprovadas vão para a Amazon Polly, que devolve o mp3 com a voz Vitória.</p></li>
+      <li><p><strong>Em um novo clique no menu,</strong> as linhas Aprovadas vão para o Gemini, que devolve o áudio na voz escolhida na coluna Voz.</p></li>
       <li><p><strong>Os áudios e a lista do que está no ar</strong> são publicados no GitHub Pages. As linhas viram Publicado; as que passaram do prazo de aposta viram Arquivado.</p></li>
       <li><p><strong>No notebook da loja,</strong> o gerente clica em Iniciar locução. O programa baixa o que é novo, apaga o que venceu e o VLC toca um anúncio atrás do outro em loop, até alguém parar.</p></li>
     </ol>
@@ -486,7 +486,7 @@
         <thead><tr><th>Fase</th><th>O que foi feito</th><th>Situação</th></tr></thead>
         <tbody>
           <tr><td><strong>0 — Preparação</strong></td><td>Conta AWS e usuário só para o Polly, repositório no GitHub, planilha modelo no Drive, conta de serviço do Google.</td><td><span class="chip aprovado">Concluída</span></td></tr>
-          <tr><td><strong>1 — Voz</strong></td><td>Comparação das vozes pt-BR da Polly, com a escolha da Vitória neural. Script que converte texto em mp3, com suporte a pausas.</td><td><span class="chip aprovado">Concluída</span></td></tr>
+          <tr><td><strong>1 — Voz</strong></td><td>Comparação das vozes pt-BR da Polly, com a escolha da Vitória neural. Script que converte texto em mp3, com suporte a pausas. Em dezembro de 2026, troca para o Gemini, com mais emoção e opção de voz masculina ou feminina.</td><td><span class="chip aprovado">Concluída</span></td></tr>
           <tr><td><strong>2 — Nuvem</strong></td><td>Rascunhos com Gemini, geração de áudio, publicação no GitHub Pages e avisos por e-mail. O agendamento automático foi testado e descartado: o GitHub dispara execuções agendadas de forma irregular. Fica só o menu da planilha.</td><td><span class="chip aprovado">Concluída</span></td></tr>
           <tr><td><strong>3 — Player</strong></td><td>Script em PowerShell com VLC, em produção na lotérica.</td><td><span class="chip publicado">Em produção</span></td></tr>
           <tr><td><strong>4 — Operação</strong></td><td>Cadastrar os primeiros anúncios reais, treinar o gerente e ajustar o texto da IA conforme as revisões.</td><td><span class="chip pendente">A fazer</span></td></tr>
@@ -501,7 +501,7 @@
       <table>
         <thead><tr><th>Item</th><th>Uso estimado</th><th class="num">Custo estimado</th></tr></thead>
         <tbody>
-          <tr><td>Amazon Polly (voz neural)</td><td>~20 mil caracteres/mês (25–30 áudios)</td><td class="num">Grátis no 1º ano; depois ~US$ 0,30/mês</td></tr>
+          <tr><td>Locução (Gemini 3.8 Flash TTS)</td><td>~20 mil caracteres/mês (25–30 áudios)</td><td class="num">Faixa gratuita do Google; no plano pago, ~US$ 0,60/mês em 2027</td></tr>
           <tr><td>Geração de texto (Gemini)</td><td>~30 textos curtos/mês</td><td class="num">Faixa gratuita do Google</td></tr>
           <tr><td>GitHub Actions e Pages</td><td>Repositório público, poucos MB de áudio</td><td class="num">Grátis</td></tr>
           <tr><td>Google Sheets e conta de serviço</td><td>Uma planilha, acesso por API</td><td class="num">Grátis</td></tr>
@@ -510,7 +510,7 @@
         </tbody>
       </table>
     </div>
-    <p class="table-note">Preços da AWS e limites da faixa gratuita do Google mudam com o tempo — confirme nos respectivos consoles antes de comprometer orçamento.</p>
+    <p class="table-note">Preços e limites da faixa gratuita do Google mudam com o tempo — confirme nos respectivos consoles antes de comprometer orçamento.</p>
   </section>
 
   <section id="decisoes">
@@ -523,7 +523,7 @@
       </div>
       <div class="decision">
         <p class="q">Texto e voz</p>
-        <p class="a">Gemini escreve o rascunho; a voz é a Vitória (neural) da Amazon Polly.</p>
+        <p class="a">Gemini escreve o rascunho; a voz também é do Gemini: Puck (masculina, padrão) ou Laomedeia (feminina).</p>
       </div>
       <div class="decision">
         <p class="q">Quando processar</p>
@@ -538,7 +538,7 @@
     <div class="decisions">
       <div class="decision">
         <p class="q">Quem renova as credenciais?</p>
-        <p class="a">O token do GitHub usado pelo menu vale no máximo 1 ano. A chave da AWS e a senha de app do Gmail também são pessoais. <b>Sugestão:</b> anotar as datas de vencimento.</p>
+        <p class="a">O token do GitHub usado pelo menu vale no máximo 1 ano. A chave do Gemini e a senha de app do Gmail também são pessoais. <b>Sugestão:</b> anotar as datas de vencimento.</p>
       </div>
       <div class="decision">
         <p class="q">Regras de publicidade de lotéricas</p>

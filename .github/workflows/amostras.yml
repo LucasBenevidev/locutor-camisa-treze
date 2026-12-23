@@ -8,23 +8,34 @@ permissions:
   contents: write
 
 jobs:
-  gerar:
+  testar:
     runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "boto3>=1.35" "google-genai>=2.25"
-      - name: Conferir
-        id: conferir
-        continue-on-error: true
-        run: python amostras/conferir.py
+      - run: pip install -r requirements.txt
+      - name: Construir com a planilha real, sem publicar
+        run: python src/publicar.py construir
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      - name: Guardar as amostras neste branch
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      - name: Voz feminina
+        run: python src/gerar_audio.py --arquivo amostras/principal.txt --voz Feminina -o site/audios/principal-feminina.mp3
+      - name: Conferir
+        run: |
+          rm -f amostras/*.wav amostras/*.mp3
+          cp site/audios/*.mp3 site/manifest.json amostras/
+          python amostras/conferir.py
+      - name: Camada da chave
+        run: |
+          curl -sS -D - -o r.json -H "x-goog-api-key: $GEMINI_API_KEY" -H 'content-type: application/json' https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent -d '{"contents":[{"parts":[{"text":"oi"}]}]}' | grep -iE 'tier|quota|limit|^HTTP' || true
+          python -c "import json;d=json.load(open('r.json'));print('USO',d.get('usageMetadata'))"
+      - name: Guardar
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add amostras
-          git diff --cached --quiet || (git commit -m "Amostras de voz geradas" && git push)
+          git add -A amostras
+          git diff --cached --quiet || (git commit -m "Teste do Locutor com as vozes do Gemini" && git push)

@@ -19,8 +19,8 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from gerar_audio import sintetizar
-from planilha import abrir_aba, atualizar_linha, ler_linhas
+from gerar_audio import ESTILO, MODELO, VOZES, normalizar_voz, sintetizar
+from planilha import abrir_aba, atualizar_linha, ler_linhas, ler_voz
 
 FUSO = ZoneInfo("America/Sao_Paulo")
 URL_PAGES = os.getenv("PAGES_URL", "https://lucasbenevidev.github.io/locutor-camisa-treze").rstrip("/")
@@ -36,6 +36,11 @@ PAGINA_INICIAL = """<!doctype html>
 
 def hash_texto(texto):
     return hashlib.sha1(texto.strip().encode("utf-8")).hexdigest()[:12]
+
+
+def hash_audio(texto, voz):
+    """Identifica o áudio: muda com o texto, a voz, o modelo ou o estilo, e então o mp3 é refeito."""
+    return hash_texto("\n".join([MODELO, VOZES[voz], ESTILO, texto.strip()]))
 
 
 def ler_data(texto, padrao):
@@ -88,7 +93,8 @@ def construir():
     agora = datetime.now(FUSO)
 
     bruto = baixar("manifest.json")
-    ao_vivo = {a["id"]: a["sha"] for a in json.loads(bruto)["audios"]} if bruto else None
+    no_ar = {a["id"]: a for a in json.loads(bruto)["audios"]} if bruto else {}
+    ao_vivo = {id_: a["sha"] for id_, a in no_ar.items()} if bruto else None
 
     if SITE.exists():
         shutil.rmtree(SITE)
@@ -124,19 +130,40 @@ def construir():
             arquivar.append(id_planilha)
             continue
 
-        sha = hash_texto(texto)
+        try:
+            voz = normalizar_voz(ler_voz(linha))
+        except ValueError as erro:
+            falhar(f"Linha {numero} ({id_planilha}): {erro}.")
+            continue
+
+        sha = hash_audio(texto, voz)
+        sha_texto = hash_texto(texto)
+        aprovado_no_ar = True
         destino = SITE / "audios" / f"{id_}.mp3"
         mp3 = baixar(f"audios/{id_}.mp3") if ao_vivo and ao_vivo.get(id_) == sha else None
         if mp3:
             destino.write_bytes(mp3)
         else:
             try:
-                sintetizar(texto, destino)
+                sintetizar(texto, destino, voz)
             except Exception as erro:
                 falhar(f"Linha {numero} ({id_planilha}): não foi possível gerar o áudio: {erro}")
-                continue
-        entradas.append({"id": id_, "arquivo": f"audios/{id_}.mp3", "sha": sha, "valido_ate": limite.isoformat()})
-        if linha["status"] == "Aprovado":
+                # Se o texto é o mesmo que já está no ar, mantém o áudio anterior até a próxima tentativa.
+                # Manifestos antigos não têm sha_texto; neles o próprio sha é o hash do texto.
+                anterior = no_ar.get(id_)
+                if not anterior or anterior.get("sha_texto", anterior["sha"]) != sha_texto:
+                    continue
+                mp3 = baixar(f"audios/{id_}.mp3")
+                if not mp3:
+                    continue
+                destino.write_bytes(mp3)
+                sha = anterior["sha"]
+                aprovado_no_ar = False
+        entradas.append({
+            "id": id_, "arquivo": f"audios/{id_}.mp3", "sha": sha, "sha_texto": sha_texto,
+            "valido_ate": limite.isoformat(),
+        })
+        if linha["status"] == "Aprovado" and aprovado_no_ar:
             publicar.append({"id": id_planilha, "sha": sha})
 
     entradas.sort(key=lambda e: e["id"])
@@ -156,6 +183,13 @@ def construir():
     escrever_saida("falhas", len(problemas))
 
 
+def _sha_da_linha(linha):
+    try:
+        return hash_audio(linha["texto_final"], normalizar_voz(ler_voz(linha)))
+    except ValueError:
+        return None
+
+
 def marcar():
     estado = json.loads(ESTADO.read_text(encoding="utf-8"))
     aba = abrir_aba()
@@ -164,7 +198,7 @@ def marcar():
 
     for item in estado["publicar"]:
         achado = por_id.get(item["id"])
-        if achado and achado[1]["status"] == "Aprovado" and hash_texto(achado[1]["texto_final"]) == item["sha"]:
+        if achado and achado[1]["status"] == "Aprovado" and _sha_da_linha(achado[1]) == item["sha"]:
             atualizar_linha(aba, cabecalho, achado[0], {"status": "Publicado"})
             print(f"{item['id']}: Publicado")
 
