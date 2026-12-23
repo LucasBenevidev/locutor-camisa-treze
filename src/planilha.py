@@ -30,6 +30,11 @@ def ler_linhas(aba):
     return cabecalho, linhas
 
 
+def ler_voz(linha):
+    """Valor da coluna Voz, sem depender de maiúsculas no título. Vazio se a coluna não existir."""
+    return next((v for k, v in linha.items() if k.strip().lower() == "voz"), "")
+
+
 def atualizar_linha(aba, cabecalho, numero, campos):
     """Grava só as colunas informadas em `campos` na linha `numero`."""
     dados = [

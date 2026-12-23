@@ -44,8 +44,7 @@ jobs:
         id: construir
         run: python src/publicar.py construir
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Preparar o site para o Pages
         if: steps.construir.outputs.mudou == 'true'
         uses: actions/upload-pages-artifact@v3
